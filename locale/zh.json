@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "压缩计数",
+    "description": "在输入框下方显示当前会话累计完成的上下文压缩次数。",
+    "detail": "docs/DETAIL.md"
+  }
+}

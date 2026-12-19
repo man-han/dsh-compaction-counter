@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Compaction counter",
+    "description": "Shows the current session's completed compaction count in the composer dock.",
+    "detail": "docs/DETAIL.md"
+  }
+}

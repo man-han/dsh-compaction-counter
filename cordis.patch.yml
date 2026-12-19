@@ -1,0 +1,3 @@
+- insert:
+    - id: compaction-counter
+      name: dsh-compaction-counter
