@@ -26,6 +26,25 @@ Show the **cumulative number of completed context compactions** for the current 
 
 The displayed "Compactions: N" uses `successes`. Manual `/compact` and automatic compaction both count. `compaction/prune` is excluded from the compaction count.
 
+
+## Recommended workflow: compaction count + memory + handoff document
+
+This plugin only displays the compaction count; it does not generate a handoff document or switch conversations by itself. It is intended to be used with a memory plugin (for example `dsh-obsidian-mem`) for large projects where one feature node takes several rounds of design and implementation:
+
+1. The **memory vault** keeps durable knowledge: design decisions, project conventions, terminology, pitfalls, and long-lived todos.
+2. When a feature node is complete and the compaction count is already high, ask the current main conversation to write a **handoff document** before switching. It should contain:
+   - the feature goal, current design state, and acceptance criteria;
+   - completed work and evidence (code locations, tests, commits/branches);
+   - todos, known risks, and unresolved questions;
+   - a guide for the new main conversation: which memories/files to read, how to verify, and where to continue.
+3. Keep the handoff document under the same workspace (for example in the repository's `docs/`), and sync durable decisions into the memory vault.
+4. Start a new main conversation in **the same workspace** and paste the handoff guide as its first message.
+5. The new conversation reads the memory vault and handoff document, checks the current repository state, and continues the work. Keep the old conversation as historical reference.
+
+This separates durable knowledge from the transient state of one switch, avoids re-reading the full long conversation, and gives a clear replacement signal: **a completed feature node plus several compactions** is usually a good time to switch.
+
+> Note: a high compaction count is not the only criterion. If the design has not converged or key questions remain open, keep working or split the problem first. The plugin does not automate this workflow; generating the handoff and switching conversations are manual steps.
+
 ## Compatibility
 
 - DSH: `>=0.3.0-rc.1 <0.4.0` (`engines.dsh`)

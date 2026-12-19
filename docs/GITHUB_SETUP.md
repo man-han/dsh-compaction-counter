@@ -31,7 +31,7 @@ https://github.com/<你的账号>/dsh-compaction-counter.git
 
 ## 3. 创建后助手会做什么
 
-助手将在 `/home/hanman/project/dsh-optimize/dsh-compaction-counter/` 里执行：
+助手将在本地插件目录里执行：
 
 ```bash
 git init -b main
@@ -61,19 +61,19 @@ git@github.com:<你的账号>/dsh-compaction-counter.git
 
 1. 在仓库首页确认 Description 与 Topics；
 2. 如需开源许可证，添加 `LICENSE`（MIT），并在 `package.json` 增加 `"license": "MIT"`；
-3. 发布第一个 Tag（例如 `v0.1.0`），后续可让 DSH 通过固定版本安装：
+3. 发布第一个 Tag（例如 `v0.1.2`），后续可让 DSH 通过固定版本安装：
    ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
+   git tag v0.1.2
+   git push origin v0.1.2
    ```
 
 ## 6. 安全提醒
 
 不要上传：
 
-- `~/.dsh/` 下的配置或凭据；
-- `~/.dsh/profiles/web/cordis.patch.yml`（可能含 QQ bot secret、provider key 等）；
-- 公司内部 skill、PHA/Gerrit 凭据；
-- 个人 Obsidian Vault 内容。
+- DSH profile 下的配置或凭据；
+- profile 中的 `cordis.patch.yml`（可能含第三方凭据、provider key 等）；
+- 公司内部 skill 或项目凭据；
+- 个人记忆库或 Obsidian Vault 内容。
 
 本仓库只包含浏览器 dock 控件、Host projection 和说明文档。
