@@ -1,14 +1,16 @@
 # dsh-compaction-counter
 
+简体中文 | [English](README.en.md)
+
 在 DeepSeek Harness 的 composer dock（输入框下方统计栏）显示**当前会话累计完成的上下文压缩次数**，帮助长对话判断“该换主对话了”。
 
-> 状态：v0.1.0 骨架。Host 侧的 `compactionStats` 会话投影有单元测试；UI 插件尚未在真实 profile 中做安装/视觉验收，详见 [需求说明](docs/REQUIREMENTS.md) 与 [GitHub 仓库准备](docs/GITHUB_SETUP.md)。
+> 状态：v0.1.2。Host 侧的 `compactionStats` 会话投影有单元测试；UI 插件尚未在真实 profile 中做安装/视觉验收，详见 [需求说明](docs/REQUIREMENTS.md) 与 [GitHub 仓库准备](docs/GITHUB_SETUP.md)。
 
 ## 功能
 
 - 在 `activity` / `usage` 两个统计控件之后新增一个 `compaction` 控件；
 - 有压缩记录时显示 `压缩 N 次`（N = 成功完成的摘要压缩次数）；
-- 使用官方 `IconCompactOutlineRegular` 图标，按钮样式与 `activity` / `usage` 统计块一致；
+- 使用自绘的四条长短横条图标，线条加粗；按钮样式与 `activity` / `usage` 统计块一致；
 - 点击读数打开详情面板：成功 / 尝试 / 失败 / 裁剪次数，以及最近一次成功压缩的时间；
 - 计数来自整条会话日志的持久投影，**跨刷新、跨重启、跨 compaction 继续累计**，不是当前窗口的临时计数；
 - 不改变 DSH 的压缩策略，不触发压缩，不发送任何额外模型请求。

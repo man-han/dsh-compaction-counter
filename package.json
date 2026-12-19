@@ -1,6 +1,6 @@
 {
   "name": "dsh-compaction-counter",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Show the cumulative compaction count in the DeepSeek Harness composer dock.",
   "type": "module",
   "exports": {
@@ -17,7 +17,8 @@
     "locale/*.json",
     "docs",
     "README.md",
-    "icon.svg"
+    "icon.svg",
+    "README.en.md"
   ],
   "scripts": {
     "test": "node --test"

@@ -10,10 +10,7 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react')
     const { createPortal } = require('react-dom')
-    const {
-      Tooltip,
-      IconCompactOutlineRegular,
-    } = require('@deepseek-ai/dsh-client-ui-primitives/client')
+    const { Tooltip } = require('@deepseek-ai/dsh-client-ui-primitives/client')
     const h = React.createElement
     const { useState, useEffect, useLayoutEffect, useRef } = React
     const NS = 'compaction-counter'
@@ -152,6 +149,23 @@ window.__ModuleLoader__.load({
       }
     `
 
+    /** Four alternating long/short bars, thicker than the old compact icon. */
+    function CompactionIcon({ size = 14 }) {
+      const bar = (y, width) => h('path', {
+        d: `M2.5 ${y}h${width}`,
+        stroke: 'currentColor',
+        strokeWidth: 2.4,
+        strokeLinecap: 'round',
+      })
+      return h('svg', {
+        width: size,
+        height: size,
+        viewBox: '0 0 16 16',
+        fill: 'none',
+        'aria-hidden': true,
+      }, bar(3.3, 11), bar(6.7, 6.5), bar(10.1, 11), bar(13.5, 5.5))
+    }
+
     function CompactionPill({ useProjection, t }) {
       const stats = useProjection('compactionStats')
       const [open, setOpen] = useState(false)
@@ -235,7 +249,7 @@ window.__ModuleLoader__.load({
           'aria-label': label,
           onClick: () => setOpen(value => !value),
         },
-        h(IconCompactOutlineRegular, { size: 14 }),
+        h(CompactionIcon, { size: 14 }),
         h('span', { className: 'dsh-cc-label' }, label)))),
         open && panelStyle && createPortal(
           h('div', {
@@ -247,7 +261,7 @@ window.__ModuleLoader__.load({
           },
           h('div', { className: 'dsh-cc-title' },
             h('span', { className: 'dsh-cc-title-label' },
-              h(IconCompactOutlineRegular, { size: 14 }),
+              h(CompactionIcon, { size: 14 }),
               title),
             h('span', { className: 'dsh-cc-title-value' }, titleValue)),
           h('div', { className: 'dsh-cc-title-rule' }),

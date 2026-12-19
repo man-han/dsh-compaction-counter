@@ -64,7 +64,7 @@ order: 2   （在 activity=0、usage=1 之后）
 
 ### 5.2 显示
 
-使用官方产品图标 `IconCompactOutlineRegular`，按钮外观与 `activity` / `usage` 一致。默认紧凑模式：
+使用自绘的四条长短横条图标（线条加粗），按钮外观与 `activity` / `usage` 一致。默认紧凑模式：
 
 ```text
 压缩 3 次
